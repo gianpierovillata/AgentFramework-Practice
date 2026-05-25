@@ -1,15 +1,28 @@
-﻿using OpenAI;
+﻿using System;
+using OpenAI;
 using OpenAI.Chat;
 
 var apikey = "apikey";
-var model = "gpt-5-nano";
+var model = "llama3.2:3b";
 
 //se crea el cliente con la api key de openai
 var client = new OpenAIClient(apikey);
 
 ChatClient chatClient = client.GetChatClient(model);
 
-var prompt = "Cuales son los autos mas rapidos del mundo?";
+
+Console.WriteLine("Iniciando el agente de autos...");
+Console.WriteLine("Haciendo la pregunta al agente...");
+
+
+
+var prompt = Console.ReadLine();
+
+if(prompt == null)
+{
+    Console.WriteLine("No se ha ingresado una pregunta.");
+    return;
+}
 
 var aiAgent = chatClient.AsAIAgent(
     name:"AgentAutoExpert",
